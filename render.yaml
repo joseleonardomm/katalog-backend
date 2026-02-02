@@ -1,39 +1,33 @@
-# Dependencias
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Logs
-logs
-*.log
-
-# Coverage directory used by tools like istanbul
-coverage
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Temp
-tmp/
-temp/
+services:
+  - type: web
+    name: designia-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: |
+      npm install
+      echo "✅ Dependencias instaladas"
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: katalog-e11bc
+      - key: FIREBASE_STORAGE_BUCKET
+        value: katalog-e11bc.firebasestorage.app
+      - key: CORS_ORIGIN
+        value: https://tu-frontend-url.com
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1

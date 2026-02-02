@@ -1,12 +1,13 @@
 {
   "name": "designia-backend",
   "version": "1.0.0",
-  "description": "Backend para DiseñIA - Generación de imágenes con IA",
+  "description": "Backend para DiseñIA - Generación de anuncios con IA",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "setup": "node setup.js"
   },
   "keywords": [
     "nodejs",
@@ -14,7 +15,8 @@
     "firebase",
     "replicate",
     "ai",
-    "image-generation"
+    "ads",
+    "product-advertising"
   ],
   "author": "Tu Nombre",
   "license": "MIT",
