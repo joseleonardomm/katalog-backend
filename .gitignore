@@ -37,3 +37,9 @@ Thumbs.db
 # Temp
 tmp/
 temp/
+
+.env
+.env.backup
+.envbackup
+node_modules/
+uploads/
